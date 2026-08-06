@@ -1,0 +1,34 @@
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+
+// Alamat umum untuk LCD I2C adalah 0x27 atau 0x3F
+LiquidCrystal_I2C lcd(0x27, 16, 2); 
+
+// Array karakter khusus
+byte A[8] = {B00000,B00000,B00001,B00010,B10100,B01000,B00000,B00000};
+byte B[8] = {B00000,B01010,B11111,B11111,B01110,B00100,B00000,B00000};
+byte C[8] = {B00100,B00100,B01110,B01110,B11111,B11111,B11111,B11111};
+byte D[8] = {B10001,B01010,B00100,B01110,B10101,B00100,B00100,B00100};
+
+void setup() {
+  lcd.init();        // Inisialisasi LCD
+  lcd.backlight();   // Nyalakan lampu belakang
+  lcd.createChar(0, A);
+  lcd.createChar(1, B);
+  lcd.createChar(2, C);
+  lcd.createChar(3, D);
+}
+
+void loop() {
+  lcd.setCursor(0, 0);
+  lcd.print(" LCD Characters");
+  
+  lcd.setCursor(1, 1);
+  lcd.write(byte(0));   // Karakter A
+  lcd.setCursor(5, 1);
+  lcd.write(byte(1));   // Karakter B
+  lcd.setCursor(9, 1);
+  lcd.write(byte(2));   // Karakter C
+  lcd.setCursor(14, 1);
+  lcd.write(byte(3));   // Karakter D
+}
